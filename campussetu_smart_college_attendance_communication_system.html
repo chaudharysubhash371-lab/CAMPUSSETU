@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusSetu — Smart College Attendance &amp; Communication System</title>
-  <!-- Load Inter font and Tailwind CSS -->
+  <title>CampusSetu — Smart College Management &amp; Student Development Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,7 +23,6 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    /* Custom subtle scrollbars for lists and chat threads */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -42,38 +40,50 @@
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col antialiased">
-  <!-- TOP NAVIGATION BAR -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <!-- TOP NAVIGATION BAR (Navy, Royal Blue & Gold Academic Polish) -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo & Active Class Badge -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 ring-1 ring-amber-400/50">
           <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 3L2 8l10 5 10-5-10-5z" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M6 10.5v5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
         <div class="min-w-0 flex items-center gap-2">
-          <span class="font-semibold text-base tracking-tight text-slate-900">CampusSetu</span>
-          <span id="headerClassBadge" class="hidden sm:inline-block text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 truncate">
+          <span class="font-semibold text-base tracking-tight text-white">CampusSetu</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+            Campus Pulse • FIR 2.0
+          </span>
+          <span id="headerClassBadge" class="hidden md:inline-block text-xs font-medium text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-700 truncate">
             TY BCA • Semester V (A) • Room 305
           </span>
         </div>
       </div>
 
-      <!-- Header Action Buttons -->
       <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
-          id="facultyNoticeBtn"
-          class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 transition-colors cursor-pointer"
+          id="visionRoadmapBtn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="hidden sm:inline">Future Scope</span>
+        </button>
+
+        <button
+          type="button"
+          id="facultyNoticeBtn"
+          class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span class="hidden sm:inline">Faculty Notice</span>
-          <span id="facultyBadgeCount" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-semibold">
+          <span id="facultyBadgeCount" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-blue-500 text-white text-[10px] font-semibold">
             1
           </span>
         </button>
@@ -81,9 +91,9 @@
         <button
           type="button"
           id="resetPrototypeBtn"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="w-3.5 h-3.5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -93,27 +103,30 @@
     </div>
 
     <!-- MOBILE & TABLET HORIZONTAL NAVIGATION -->
-    <div id="mobileNav" class="lg:hidden border-t border-slate-100 bg-white px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
-      <button type="button" data-view="cr" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer bg-slate-900 text-white">
+    <div id="mobileNav" class="lg:hidden border-t border-slate-800 bg-slate-900 px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-view="admin" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-300 hover:bg-slate-800">
+        College Admin
+      </button>
+      <button type="button" data-view="cr" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer bg-blue-600 text-white">
         CR Workspace
       </button>
-      <button type="button" data-view="teacher" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-slate-900">
-        Teacher &amp; Lectures
+      <button type="button" data-view="teacher" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-300 hover:bg-slate-800">
+        Teacher &amp; Free Slots
       </button>
-      <button type="button" data-view="student" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-slate-900">
-        Student Portal
+      <button type="button" data-view="student" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-300 hover:bg-slate-800">
+        Student &amp; Campus Pulse
       </button>
-      <button type="button" data-view="parent" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+      <button type="button" data-view="parent" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-300 hover:bg-slate-800">
         Parent Dashboard
       </button>
-      <button type="button" data-view="groups" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+      <button type="button" data-view="groups" class="nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-300 hover:bg-slate-800">
         Groups &amp; Polls
       </button>
     </div>
   </header>
 
   <!-- LIVE SYNCHRONIZED UPDATE BANNER -->
-  <div id="statusBanner" class="hidden bg-blue-50/90 border-b border-blue-200/80">
+  <div id="statusBanner" class="hidden bg-blue-50 border-b border-blue-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2 min-w-0">
         <svg class="w-4 h-4 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -146,29 +159,40 @@
     <aside class="hidden lg:flex lg:col-span-3 flex-col gap-4 sticky top-20">
       <div class="bg-white rounded-xl border border-slate-200 p-2">
         <div class="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Role Modules
+          Centralized Roles
         </div>
         <nav id="desktopNav" class="space-y-1" aria-label="Role modules">
+          <button type="button" data-view="admin" class="nav-btn-desktop w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-100">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold truncate">College Admin</div>
+              <div class="nav-desc text-[11px] truncate text-slate-500">Courses, faculty &amp; ethics policy</div>
+            </div>
+            <span class="text-xs text-slate-300">&rsaquo;</span>
+          </button>
+
           <button type="button" data-view="cr" class="nav-btn-desktop w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-2 transition-colors cursor-pointer bg-slate-900 text-white">
             <div class="min-w-0">
               <div class="text-xs font-semibold truncate">CR Workspace</div>
-              <div class="nav-desc text-[11px] truncate text-slate-300">Class info, timetable &amp; roster</div>
+              <div class="nav-desc text-[11px] truncate text-slate-300">Report free slots &amp; class info</div>
             </div>
             <span class="text-xs text-slate-400">&rsaquo;</span>
           </button>
 
           <button type="button" data-view="teacher" class="nav-btn-desktop w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-100">
             <div class="min-w-0">
-              <div class="text-xs font-semibold truncate">Teacher &amp; Lectures</div>
-              <div class="nav-desc text-[11px] truncate text-slate-500">Attendance, notes &amp; free slots</div>
+              <div class="text-xs font-semibold truncate">Teacher &amp; Free Slots</div>
+              <div class="nav-desc text-[11px] truncate text-slate-500">Attendance, notes &amp; slot claims</div>
             </div>
             <span class="text-xs text-slate-300">&rsaquo;</span>
           </button>
 
           <button type="button" data-view="student" class="nav-btn-desktop w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-100">
             <div class="min-w-0">
-              <div class="text-xs font-semibold truncate">Student Portal</div>
-              <div class="nav-desc text-[11px] truncate text-slate-500">Attendance, notes &amp; location</div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold truncate">Student &amp; Campus Pulse</span>
+                <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">FIR 2.0</span>
+              </div>
+              <div class="nav-desc text-[11px] truncate text-slate-500">Campus Score, Coins &amp; wellbeing</div>
             </div>
             <span class="text-xs text-slate-300">&rsaquo;</span>
           </button>
@@ -176,7 +200,7 @@
           <button type="button" data-view="parent" class="nav-btn-desktop w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-100">
             <div class="min-w-0">
               <div class="text-xs font-semibold truncate">Parent Dashboard</div>
-              <div class="nav-desc text-[11px] truncate text-slate-500">Alerts, reports &amp; campus entry</div>
+              <div class="nav-desc text-[11px] truncate text-slate-500">Real-time updates &amp; records</div>
             </div>
             <span class="text-xs text-slate-300">&rsaquo;</span>
           </button>
@@ -191,9 +215,14 @@
         </nav>
       </div>
 
-      <!-- LIVE CLASS SNAPSHOT CARD -->
+      <!-- LIVE CLASS & CAMPUS PULSE SNAPSHOT CARD -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
-        <div class="text-xs font-semibold text-slate-900">Class Snapshot</div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-900">Live Snapshot</span>
+          <span class="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Synced
+          </span>
+        </div>
         <dl class="space-y-2 text-xs">
           <div class="flex justify-between">
             <dt class="text-slate-500">Class &amp; Section</dt>
@@ -204,16 +233,20 @@
             <dd id="snapRoom" class="font-medium text-slate-900">Room 305</dd>
           </div>
           <div class="flex justify-between">
-            <dt class="text-slate-500">Enrolled Students</dt>
-            <dd id="snapStrength" class="font-medium text-slate-900">58</dd>
-          </div>
-          <div class="flex justify-between">
             <dt class="text-slate-500">Rahul Attendance</dt>
             <dd id="snapAttendance" class="font-semibold text-emerald-700">88%</dd>
           </div>
           <div class="flex justify-between">
-            <dt class="text-slate-500">Campus Geofence</dt>
-            <dd id="snapGeofence" class="font-medium text-emerald-700">Inside Campus</dd>
+            <dt class="text-slate-500">Campus Score</dt>
+            <dd id="snapPulseScore" class="font-semibold text-blue-700">842 / 1000</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-slate-500">Campus Coins &amp; Streak</dt>
+            <dd id="snapPulseCoins" class="font-medium text-amber-700">320 Coins • 14d</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-slate-500">Open Free Slots</dt>
+            <dd id="snapOpenSlots" class="font-medium text-blue-700">1 Open</dd>
           </div>
         </dl>
       </div>
@@ -221,6 +254,72 @@
 
     <!-- ACTIVE MODULE PANEL -->
     <main class="lg:col-span-9 space-y-6">
+      <!-- ================================================================= -->
+      <!-- 0. COLLEGE ADMIN VIEW                                             -->
+      <!-- ================================================================= -->
+      <section id="view-admin" class="view-section hidden space-y-6">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight text-slate-900">
+            College Administrator Console
+          </h1>
+          <p class="text-sm text-slate-500 mt-0.5">
+            Centralized oversight of courses, faculty assignments, free lecture utilization, and ethical FIR 2.0 guardrails.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="text-xs text-slate-500">Active Courses</div>
+            <div id="adminCoursesCount" class="text-2xl font-bold text-slate-900 mt-1">5</div>
+            <div class="text-xs text-slate-500 mt-1">TY BCA • Semester V (A)</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="text-xs text-slate-500">Free Slot Recovery</div>
+            <div id="adminSlotRecovery" class="text-2xl font-bold text-blue-700 mt-1">Active</div>
+            <div class="text-xs text-slate-500 mt-1">CR report &amp; faculty claim workflow</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="text-xs text-slate-500">FIR 2.0 Governance</div>
+            <div class="text-lg font-bold text-emerald-700 mt-1">Two-Way Anonymous</div>
+            <div class="text-xs text-slate-500 mt-1">Identities locked until student readiness</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-sm font-semibold text-slate-900">Add New Course to Curriculum</h2>
+            <p class="text-xs text-slate-500">Updates the active timetable and student course list immediately.</p>
+          </div>
+          <form id="adminAddCourseForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <input
+              type="text"
+              id="adminCourseDay"
+              value="Saturday"
+              placeholder="Day"
+              class="px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-600"
+            />
+            <input
+              type="text"
+              id="adminCourseSubject"
+              placeholder="Subject name (e.g. Cloud Computing)"
+              class="px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-600"
+            />
+            <input
+              type="text"
+              id="adminCourseFaculty"
+              placeholder="Faculty (e.g. Prof. Sneha Kulkarni)"
+              class="px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-600"
+            />
+            <button
+              type="submit"
+              class="py-2 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer"
+            >
+              Add Course
+            </button>
+          </form>
+        </div>
+      </section>
+
       <!-- ================================================================= -->
       <!-- 1. CR WORKSPACE VIEW                                              -->
       <!-- ================================================================= -->
@@ -231,10 +330,68 @@
               Class Representative Workspace
             </h1>
             <p class="text-sm text-slate-500 mt-0.5">
-              Maintain class metadata, weekly lecture slots, student roster, and notices.
+              Report vacant free lecture slots, maintain class details, timetable, student roster, and notices.
             </p>
           </div>
-          <span id="crNameLabel" class="text-xs text-slate-500">CR: Aarav Deshmukh</span>
+          <span id="crNameLabel" class="text-xs font-medium text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+            CR: Aarav Deshmukh
+          </span>
+        </div>
+
+        <!-- FREE LECTURE COORDINATION — CR REPORTING (Speech [0:45 - 1:30]) -->
+        <div class="bg-white rounded-xl border border-blue-200 p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-semibold text-slate-900">Free Lecture Coordination — Report Vacant Slot</h2>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                Better Time Utilization
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              When a class lecture is free, the CR reports the vacant slot so eligible teachers can claim it and maintain academic productivity.
+            </p>
+          </div>
+
+          <form id="crReportFreeSlotForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <label class="space-y-1">
+              <span class="font-medium text-slate-700">Vacant Slot Subject</span>
+              <input
+                type="text"
+                id="freeSlotSubjectInput"
+                value="Database Management Systems"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+              />
+            </label>
+
+            <label class="space-y-1">
+              <span class="font-medium text-slate-700">Time Window</span>
+              <input
+                type="text"
+                id="freeSlotTimeInput"
+                value="Today, 11:00 AM – 12:00 PM"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+              />
+            </label>
+
+            <label class="space-y-1">
+              <span class="font-medium text-slate-700">Reason</span>
+              <input
+                type="text"
+                id="freeSlotReasonInput"
+                value="Scheduled faculty unavailable"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+              />
+            </label>
+
+            <div class="flex items-end">
+              <button
+                type="submit"
+                class="w-full py-2 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium transition-colors cursor-pointer"
+              >
+                Report Free Slot
+              </button>
+            </div>
+          </form>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -320,7 +477,7 @@
                 />
                 <button
                   type="submit"
-                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium cursor-pointer"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium cursor-pointer"
                 >
                   + Add
                 </button>
@@ -385,12 +542,14 @@
       <section id="view-teacher" class="view-section hidden space-y-6">
         <div>
           <h1 class="text-xl font-semibold tracking-tight text-slate-900">
-            Teacher Workspace &amp; Free Lecture Management
+            Teacher Workspace &amp; Free Lecture Coordination
           </h1>
           <p class="text-sm text-slate-500 mt-0.5">
-            Record attendance, upload lecture notes, and coordinate substitution slots.
+            Claim CR-reported vacant slots, record lecture-wise attendance, and share academic records/notes.
           </p>
         </div>
+
+        <div id="freeLecturesContainer" class="space-y-4"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Mark Attendance Card -->
@@ -398,7 +557,7 @@
             <div class="space-y-3">
               <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                  <h2 class="text-sm font-semibold text-slate-900">Mark Attendance</h2>
+                  <h2 class="text-sm font-semibold text-slate-900">Lecture-Wise Attendance</h2>
                   <p id="attendanceSubtitle" class="text-xs text-slate-500">Data Structures • 10:00 AM • Room 305</p>
                 </div>
                 <div class="flex items-center gap-1" id="rosterFilterGroup">
@@ -482,27 +641,256 @@
             </button>
           </form>
         </div>
-
-        <!-- Free Lecture Management Container -->
-        <div id="freeLecturesContainer"></div>
       </section>
 
       <!-- ================================================================= -->
-      <!-- 3. STUDENT PORTAL VIEW                                            -->
+      <!-- 3. STUDENT PORTAL + CAMPUS PULSE (WITH FIR 2.0 INSIDE)            -->
       <!-- ================================================================= -->
       <section id="view-student" class="view-section hidden space-y-6">
-        <div>
-          <h1 class="text-xl font-semibold tracking-tight text-slate-900">Student Portal</h1>
-          <p id="studentHeaderMeta" class="text-sm text-slate-500 mt-0.5">
-            Rahul Sharma • Roll 01 • TY BCA Semester V (A)
-          </p>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 class="text-xl font-semibold tracking-tight text-slate-900">Student Portal &amp; Campus Pulse</h1>
+            <p id="studentHeaderMeta" class="text-sm text-slate-500 mt-0.5">
+              Rahul Sharma • Roll 01 • TY BCA Semester V (A)
+            </p>
+          </div>
+          <a
+            href="#campus-pulse-fir2"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-medium"
+          >
+            Jump to Campus Pulse (FIR 2.0) &darr;
+          </a>
+        </div>
+
+        <!-- FIRST INNOVATION: HOLISTIC PARTICIPATION & CAMPUS COINS -->
+        <div class="bg-white rounded-xl border border-blue-200 p-5 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-semibold text-slate-900">Holistic Student Participation &amp; Campus Coins</h2>
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                  Core Innovation 1
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Beyond attendance—evaluates assignment punctuality, event participation, extracurriculars, and attendance into a holistic Campus Score.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="earnAssignmentBtn"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium cursor-pointer"
+              >
+                + On-Time Assignment (+25 Coins)
+              </button>
+              <button
+                type="button"
+                id="earnEventBtn"
+                class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium cursor-pointer"
+              >
+                + Event / Extracurricular (+40 Coins)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-3.5 rounded-lg bg-blue-50/70 border border-blue-100">
+              <div class="text-xs font-medium text-blue-950">Holistic Campus Score</div>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="pulseCampusScore" class="text-2xl font-bold text-blue-700">842</span>
+                <span class="text-xs text-blue-600">/ 1000</span>
+              </div>
+              <div class="text-[11px] text-blue-800 mt-1">Overall participation index</div>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-amber-50/80 border border-amber-200">
+              <div class="text-xs font-medium text-amber-950">Campus Coins</div>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="pulseCoinsCount" class="text-2xl font-bold text-amber-700">320</span>
+                <span class="text-xs text-amber-700">Coins</span>
+              </div>
+              <div class="text-[11px] text-amber-900 mt-1">Rewards active skill growth</div>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-emerald-50/70 border border-emerald-100">
+              <div class="text-xs font-medium text-emerald-950">Activity Streak</div>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="pulseStreakDays" class="text-2xl font-bold text-emerald-700">14 Days</span>
+              </div>
+              <div class="text-[11px] text-emerald-800 mt-1">Consistent engagement</div>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="text-xs font-medium text-slate-900">Earned Badges</div>
+              <div id="pulseBadgesContainer" class="flex flex-wrap gap-1.5 mt-2"></div>
+            </div>
+          </div>
+
+          <div id="pulseBreakdownBars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1 text-xs"></div>
+
+          <!-- SECOND INNOVATION: CAMPUS PULSE (FIR 2.0) — TWO-WAY ANONYMITY -->
+          <div id="campus-pulse-fir2" class="pt-5 border-t border-slate-200 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-bold text-slate-900">
+                    Campus Pulse: Mental Health Monitoring &amp; Support System (FIR 2.0)
+                  </h3>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300">
+                    Two-Way Anonymity • Student-Controlled
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Neither the student’s details nor the counsellor’s identity are revealed to each other, teachers, or parents until the student feels ready to meet face-to-face or tell their parents.
+                </p>
+              </div>
+            </div>
+
+            <!-- ETHICAL GUARDRAIL CALLOUT (Speech [2:20 - 2:40] + Two-Way Anonymity) -->
+            <div class="bg-slate-900 text-white rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+                  Ethical Safeguard — Two-Way Anonymity &amp; Zero Auto-Diagnosis
+                </div>
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  <strong class="text-white">CampusSetu kisi bhi student ka automatically mental health diagnosis ya label nahi karta.</strong> Student details are <strong class="text-amber-300">not shared</strong> with the counsellor, teacher, or parents—and the student <strong class="text-amber-300">does not even know which counsellor</strong> they are talking with—until the student feels ready to tell their parents or meet the counsellor face-to-face.
+                </p>
+              </div>
+              <div class="shrink-0 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs space-y-0.5">
+                <div class="text-slate-400 text-[11px]">Mutual Identity Lock</div>
+                <div id="mutualAnonymityBadge" class="font-semibold text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Both Identities Hidden
+                </div>
+              </div>
+            </div>
+
+            <!-- FIR 2.0 FIVE PILLARS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                <div class="text-[10px] font-semibold text-blue-700">1. CONFIDENTIAL FEEDBACK</div>
+                <div class="font-semibold text-slate-900">Anonymous Sharing</div>
+                <p class="text-[11px] text-slate-500 leading-snug">Share privately without exposing identity.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                <div class="text-[10px] font-semibold text-blue-700">2. PATTERN MONITORING</div>
+                <div class="font-semibold text-slate-900">Stress Indicators</div>
+                <p class="text-[11px] text-slate-500 leading-snug">Observes possible stress indicators.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                <div class="text-[10px] font-semibold text-blue-700">3. BEHAVIOURAL SHIFT</div>
+                <div class="font-semibold text-slate-900">Engagement Changes</div>
+                <p class="text-[11px] text-slate-500 leading-snug">Spots sudden attendance/engagement shifts.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                <div class="text-[10px] font-semibold text-blue-700">4. EARLY ALERTS</div>
+                <div class="font-semibold text-slate-900">Blind Support Channel</div>
+                <p class="text-[11px] text-slate-500 leading-snug">Zero personal details shared until readiness.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                <div class="text-[10px] font-semibold text-blue-700">5. COUNSELLING SUPPORT</div>
+                <div class="font-semibold text-slate-900">Two-Way Blind Chat</div>
+                <p class="text-[11px] text-slate-500 leading-snug">Identities unlock only when student chooses.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- TWO-WAY ANONYMOUS COUNSELLOR CHAT + READINESS UNLOCK -->
+              <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3.5 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="border-b border-slate-200/80 pb-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <h4 class="text-xs font-bold text-slate-900">Two-Way Anonymous Support Chat</h4>
+                      <p id="anonChatHeaderSub" class="text-[11px] text-slate-500 mt-0.5">
+                        You appear as <strong class="text-slate-800">Anonymous Student #S-402</strong> • Talking with <strong class="text-slate-800">Anonymous Counsellor #C-104</strong>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div id="anonChatMessages" class="space-y-2 max-h-44 overflow-y-auto pr-1 text-xs"></div>
+
+                  <form id="anonChatForm" class="flex gap-2 text-xs">
+                    <input
+                      type="text"
+                      id="anonChatInput"
+                      placeholder="Talk anonymously without revealing who you are..."
+                      class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-blue-600"
+                    />
+                    <button
+                      type="submit"
+                      class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium cursor-pointer"
+                    >
+                      Send
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Student Readiness Gate -->
+                <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-2 text-xs">
+                  <div class="text-[11px] font-semibold text-slate-800">
+                    When YOU feel ready (Unchecked = Both identities stay 100% hidden from everyone):
+                  </div>
+                  <label class="flex items-start gap-2 text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="firMeetCounsellorCheck" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                    <span>I feel ready to <strong>meet the counsellor face-to-face</strong> (reveal my details &amp; reveal which counsellor I am talking with)</span>
+                  </label>
+                  <label class="flex items-start gap-2 text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="firTellParentsCheck" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                    <span>I feel ready to <strong>tell my parents</strong> (share details with my parents; teachers are still excluded)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Pillar 1–4: Confidential Check-In & Disclosure Status Log -->
+              <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-3.5">
+                <div class="border-b border-slate-200/80 pb-2.5">
+                  <h4 class="text-xs font-bold text-slate-900">Confidential Check-In &amp; Identity Lock Log</h4>
+                  <p class="text-[11px] text-slate-500 mt-0.5">
+                    Tracks your check-in and confirms whether identities remain locked or unlocked by your choice.
+                  </p>
+                </div>
+
+                <form id="firCheckinForm" class="space-y-2.5 text-xs">
+                  <div class="grid grid-cols-3 gap-2" id="firMoodGroup">
+                    <button type="button" data-mood="Balanced & Focused" class="fir-mood-btn py-1.5 px-2 rounded-lg border font-medium cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+                      Balanced
+                    </button>
+                    <button type="button" data-mood="Exam / Career Pressure" class="fir-mood-btn py-1.5 px-2 rounded-lg border font-medium cursor-pointer bg-amber-50 text-amber-800 border-amber-300">
+                      Exam Pressure
+                    </button>
+                    <button type="button" data-mood="Stressed / Anxious" class="fir-mood-btn py-1.5 px-2 rounded-lg border font-medium cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+                      Stressed / Anxious
+                    </button>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <input
+                      type="text"
+                      id="firNoteInput"
+                      placeholder="Optional private reflection..."
+                      class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-blue-600"
+                    />
+                    <button
+                      type="submit"
+                      class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer shrink-0"
+                    >
+                      Save Status
+                    </button>
+                  </div>
+                </form>
+
+                <div id="firIndicatorsList" class="space-y-2.5 max-h-52 overflow-y-auto pr-1 text-xs"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Attendance Overview -->
+          <!-- Attendance & Academic Records Overview -->
           <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm font-semibold text-slate-900">Attendance</h2>
+              <h2 class="text-sm font-semibold text-slate-900">Attendance &amp; Records</h2>
               <span id="studentEligibilityBadge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                 Eligible
               </span>
@@ -519,7 +907,7 @@
           <!-- Course Notes Repository -->
           <div class="md:col-span-2 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h2 class="text-sm font-semibold text-slate-900">Course Notes</h2>
+              <h2 class="text-sm font-semibold text-slate-900">Course Notes &amp; Materials</h2>
               <div class="flex items-center gap-1.5 text-xs" id="studentNoteFormatFilters">
                 <button type="button" data-note-filter="ALL" class="student-note-filter px-2.5 py-1 rounded-md border font-medium cursor-pointer bg-slate-900 text-white border-slate-900">All Files</button>
                 <button type="button" data-note-filter="PDF" class="student-note-filter px-2.5 py-1 rounded-md border font-medium cursor-pointer bg-white text-slate-600 border-slate-300 hover:bg-slate-50">PDF</button>
@@ -538,13 +926,13 @@
           </div>
         </div>
 
-        <!-- Location Sharing & Timetable -->
+        <!-- Campus Check-In & Timetable -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4 text-xs">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="text-sm font-semibold text-slate-900">Campus Location Sharing</h2>
-                <p class="text-xs text-slate-500">Controls visibility of campus presence to parents.</p>
+                <h2 class="text-sm font-semibold text-slate-900">Campus Presence &amp; Parent Updates</h2>
+                <p class="text-xs text-slate-500">Controls campus arrival/exit visibility for parents.</p>
               </div>
               <button
                 type="button"
@@ -615,12 +1003,12 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
-            <h2 class="text-sm font-semibold text-slate-900">Recent Notifications</h2>
+            <h2 class="text-sm font-semibold text-slate-900">Real-Time Parent Updates</h2>
             <div id="parentAlertsList" class="divide-y divide-slate-100 max-h-80 overflow-y-auto pr-1"></div>
           </div>
 
           <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4 text-xs">
-            <h2 class="text-sm font-semibold text-slate-900">Geofence &amp; Check-In Controls</h2>
+            <h2 class="text-sm font-semibold text-slate-900">Campus Entry &amp; Exit Log</h2>
             <div id="parentGeofenceBox" class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1"></div>
             <div class="flex gap-2">
               <button
@@ -656,7 +1044,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Channel Thread Card -->
           <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -709,7 +1096,6 @@
             </form>
           </div>
 
-          <!-- Class Poll Card -->
           <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4 text-xs h-fit">
             <div class="text-xs font-semibold text-slate-900">Active Poll</div>
             <p id="pollQuestionText" class="text-slate-700 leading-relaxed font-medium"></p>
@@ -775,12 +1161,53 @@
     </div>
   </div>
 
+  <!-- FUTURE SCOPE & SCALABILITY VISION MODAL (Speech [2:40 - 3:00]) -->
+  <div id="visionModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-sm font-semibold text-slate-900">CampusSetu — Future Scope &amp; Vision</h3>
+          <p class="text-[11px] text-slate-500">Scalable model across educational institutions</p>
+        </div>
+        <button type="button" id="closeVisionModalBtn" class="text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="Close vision modal">
+          &times;
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-semibold text-slate-900">1. RFID Integration</div>
+          <p class="text-slate-600">Seamless classroom &amp; campus gate RFID check-ins synced with records and alerts.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-semibold text-slate-900">2. Dedicated Mobile Applications</div>
+          <p class="text-slate-600">Dedicated mobile apps for administrators, teachers, students, and parents.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-semibold text-slate-900">3. Advanced Analytics</div>
+          <p class="text-slate-600">Holistic participation trends and ethical early-support insights for institutions.</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-semibold text-slate-900">4. Scalable Institutional Model</div>
+          <p class="text-slate-600">Adaptable across diverse colleges and academic streams with student privacy at the core.</p>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-950 font-medium text-center">
+        “Connecting Campuses, Empowering Students, and Supporting Every Mind.”
+      </div>
+
+      <button type="button" id="doneVisionModalBtn" class="w-full py-2 rounded-lg bg-slate-900 text-white text-xs font-medium cursor-pointer">
+        Back to Demo
+      </button>
+    </div>
+  </div>
+
   <!-- VANILLA JAVASCRIPT STATE & UI ENGINE -->
   <script>
     (function () {
       'use strict';
 
-      // --- INITIAL PROTOTYPE DATA ---
       const INITIAL_DATA = {
         classInfo: {
           department: 'Department of Computer Applications',
@@ -847,48 +1274,90 @@
         freeSlots: [
           {
             id: 'fl-101',
-            subject: 'Data Structures (Substitution)',
-            slot: 'Today, 10:00 AM – 11:00 AM',
+            subject: 'Database Management Systems',
+            slot: 'Today, 11:00 AM – 12:00 PM',
             room: 'Room 305',
-            reason: 'Scheduled faculty on academic leave',
-            status: 'ASSIGNED',
-            assignedTo: 'Prof. Anjali Verma',
+            reason: 'Reported vacant by CR Aarav Deshmukh',
+            status: 'OPEN',
+            assignedTo: null,
             volunteers: [
-              { id: 'v-1', name: 'Prof. Anjali Verma', dept: 'Computer Applications', volunteered: true },
-              { id: 'v-2', name: 'Prof. Rohit Singh', dept: 'Computer Applications', volunteered: true },
-              { id: 'v-3', name: 'Prof. Neha Patel', dept: 'Computer Science', volunteered: false },
-              { id: 'v-4', name: 'Prof. Karan Mehta', dept: 'Information Tech', volunteered: false },
+              { id: 'v-1', name: 'Prof. Anjali Verma', dept: 'Computer Applications', volunteered: false },
+              { id: 'v-2', name: 'Prof. Neha Patel', dept: 'Computer Science', volunteered: false },
+              { id: 'v-3', name: 'Prof. Karan Mehta', dept: 'Information Tech', volunteered: false },
             ],
           },
         ],
+        campusPulse: {
+          score: 842,
+          coins: 320,
+          streakDays: 14,
+          badges: ['Punctuality Pro', 'Event Contributor', 'Skill Builder', 'Consistent Learner'],
+          metrics: {
+            'Attendance': 88,
+            'Assignment Punctuality': 94,
+            'Event Participation': 80,
+            'Extracurricular Activities': 76,
+          },
+          fir2: {
+            readyForCounsellor: false,
+            readyForParents: false,
+            chat: [
+              {
+                id: 'chat-1',
+                from: 'counsellor',
+                text: 'Hi! Neither of us can see each other’s real name or details right now. Share anything at your own pace—your identity stays locked until you choose to meet face-to-face.',
+                time: '09:30 AM',
+              },
+              {
+                id: 'chat-2',
+                from: 'student',
+                text: 'Thank you. Knowing you don’t know my name and I don’t know which faculty/counsellor you are makes it much easier to talk about exam pressure.',
+                time: '09:32 AM',
+              },
+            ],
+            indicators: [
+              {
+                id: 'fir-1',
+                owner: 'Anonymous Student #S-402 (Real Identity Locked)',
+                pillar: '1. Confidential Feedback • 5. Two-Way Anonymous Support',
+                observation: 'Discussing exam pressure in two-way blind mode. Neither student details nor counsellor name are revealed; teachers and parents have zero access.',
+                sharingStatus: 'Two-Way Anonymous — Both Identities Hidden',
+                sharedWith: 'No real details shared (Counsellor #C-104 only sees #S-402)',
+                timestamp: 'Today, 09:32 AM',
+              },
+              {
+                id: 'fir-2',
+                owner: 'Anonymous Student #S-402 (Real Identity Locked)',
+                pillar: '2. Pattern Monitoring • 3. Behavioural Shift Detection',
+                observation: 'Early stress indicator logged privately. Remains completely hidden from counsellors, teachers, and parents until the student feels ready.',
+                sharingStatus: 'Private Only — Identities Locked',
+                sharedWith: 'None (Student-controlled readiness gate)',
+                timestamp: 'Yesterday, 03:15 PM',
+              },
+            ],
+          },
+        },
         alerts: [
           {
             id: 'al-1',
             category: 'Attendance',
-            title: 'Attendance recorded for Data Structures',
-            detail: 'Rahul Sharma marked Present • TY BCA Sem V (A)',
+            title: 'Lecture-wise attendance recorded',
+            detail: 'Rahul Sharma marked Present • Data Structures (TY BCA Sem V)',
             timestamp: '10:01 AM',
           },
           {
             id: 'al-2',
             category: 'Campus Safety',
-            title: 'Entered college campus geofence',
-            detail: 'Main Gate checkpoint • Rahul Sharma',
+            title: 'Campus arrival recorded',
+            detail: 'Main Gate • Rahul Sharma',
             timestamp: '08:53 AM',
           },
           {
             id: 'al-3',
             category: 'Coursework',
-            title: 'New lecture notes published',
+            title: 'Lecture notes shared',
             detail: 'DS_Lecture_02_Trees_and_Traversals.pdf by Prof. Anjali Verma',
             timestamp: '10:15 AM',
-          },
-          {
-            id: 'al-4',
-            category: 'Timetable',
-            title: 'Free lecture slot assigned',
-            detail: 'Data Structures (10:00 AM) assigned to Prof. Anjali Verma',
-            timestamp: '09:10 AM',
           },
         ],
         threads: {
@@ -898,7 +1367,7 @@
               sender: 'Prof. Anjali Verma',
               role: 'Faculty',
               kind: 'Note',
-              body: 'Uploaded Lecture 02 notes on binary trees and traversals. Review before Thursday’s tutorial.',
+              body: 'Uploaded Lecture 02 notes on binary trees and traversals.',
               file: 'DS_Lecture_02_Trees_and_Traversals.pdf',
               time: '10:15 AM',
             },
@@ -907,16 +1376,8 @@
               sender: 'Rahul Sharma',
               role: 'Roll 01',
               kind: 'Message',
-              body: 'Thank you ma’am. Are AVL rotation examples included in the second half?',
+              body: 'Thank you ma’am. Going through the traversal examples now.',
               time: '10:17 AM',
-            },
-            {
-              id: 'c-3',
-              sender: 'Prof. Anjali Verma',
-              role: 'Faculty',
-              kind: 'Announcement',
-              body: 'Yes, AVL single and double rotations start on page 6.',
-              time: '10:18 AM',
             },
           ],
           faculty: [
@@ -925,16 +1386,8 @@
               sender: 'Aarav Deshmukh',
               role: 'CR • TY BCA',
               kind: 'Announcement',
-              body: 'Room 305 projector and attendance sheet are ready for the 10:00 AM session.',
+              body: 'Vacant 11:00 AM slot reported for teacher claiming to keep class time productive.',
               time: '09:42 AM',
-            },
-            {
-              id: 'f-2',
-              sender: 'Prof. Rohit Singh',
-              role: 'Faculty • DBMS',
-              kind: 'Message',
-              body: 'Available for any afternoon substitution slots after 1:30 PM.',
-              time: '09:50 AM',
             },
           ],
           parents: [
@@ -943,16 +1396,8 @@
               sender: 'CampusSetu System',
               role: 'Automated',
               kind: 'Announcement',
-              body: 'Morning campus entry verified for TY BCA Semester V (Section A).',
+              body: 'Real-time attendance and campus updates active for TY BCA Semester V (A).',
               time: '08:54 AM',
-            },
-            {
-              id: 'p-2',
-              sender: 'Rajesh Sharma',
-              role: 'Parent • Roll 01',
-              kind: 'Message',
-              body: 'Received today’s attendance and lecture material updates.',
-              time: '10:19 AM',
             },
           ],
         },
@@ -981,7 +1426,6 @@
 
       const cloneInitial = () => JSON.parse(JSON.stringify(INITIAL_DATA));
 
-      // --- LIVE APPLICATION STATE ---
       let state = cloneInitial();
       let activeView = 'cr';
       let rosterFilter = 'ALL';
@@ -990,9 +1434,9 @@
       let studentNoteQuery = '';
       let activeChannel = 'class';
       let channelKindFilter = 'ALL';
+      let selectedFirMood = 'Exam / Career Pressure';
       let bannerData = null;
 
-      // Safe HTML escaping helper
       const escapeHtml = (str) =>
         String(str ?? '')
           .replace(/&/g, '&amp;')
@@ -1017,7 +1461,6 @@
         renderAll();
       };
 
-      // --- VIEW SWITCHING ---
       const setView = (viewName) => {
         activeView = viewName;
         document.querySelectorAll('.view-section').forEach((sec) => {
@@ -1040,26 +1483,26 @@
         document.querySelectorAll('.nav-btn-mobile').forEach((btn) => {
           const isActive = btn.dataset.view === viewName;
           btn.className = isActive
-            ? 'nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer bg-slate-900 text-white'
-            : 'nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-600 hover:bg-slate-100 hover:text-slate-900';
+            ? 'nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer bg-blue-600 text-white'
+            : 'nav-btn-mobile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer text-slate-300 hover:bg-slate-800';
         });
       };
 
-      // --- RENDER FUNCTIONS ---
       const renderHeaderAndSnapshot = () => {
         const c = state.classInfo;
         document.getElementById('headerClassBadge').textContent =
           `${c.program} • ${c.semester} (${c.section}) • Room ${c.room}`;
         document.getElementById('snapClassSection').textContent = `${c.program} (${c.section})`;
         document.getElementById('snapRoom').textContent = `Room ${c.room}`;
-        document.getElementById('snapStrength').textContent = String(c.strength);
         document.getElementById('snapAttendance').textContent = `${state.attendanceRate}%`;
+        document.getElementById('snapPulseScore').textContent = `${state.campusPulse.score} / 1000`;
+        document.getElementById('snapPulseCoins').textContent =
+          `${state.campusPulse.coins} Coins • ${state.campusPulse.streakDays}d`;
 
-        const geoEl = document.getElementById('snapGeofence');
-        geoEl.textContent = state.geofence.inside ? 'Inside Campus' : 'Outside Campus';
-        geoEl.className = state.geofence.inside
-          ? 'font-medium text-emerald-700'
-          : 'font-medium text-amber-700';
+        const openCount = state.freeSlots.filter((s) => s.status === 'OPEN').length;
+        const openEl = document.getElementById('snapOpenSlots');
+        openEl.textContent = openCount > 0 ? `${openCount} Open` : 'Claimed';
+        openEl.className = openCount > 0 ? 'font-semibold text-blue-700' : 'font-medium text-emerald-700';
 
         const badge = document.getElementById('facultyBadgeCount');
         badge.textContent = String(state.facultyNoticeUnread);
@@ -1074,6 +1517,13 @@
         } else {
           bannerEl.classList.add('hidden');
         }
+      };
+
+      const renderAdminView = () => {
+        document.getElementById('adminCoursesCount').textContent = String(state.timetable.length);
+        const claimedCount = state.freeSlots.filter((s) => s.status === 'ASSIGNED').length;
+        document.getElementById('adminSlotRecovery').textContent =
+          `${claimedCount}/${state.freeSlots.length} Claimed`;
       };
 
       const renderCrView = () => {
@@ -1162,7 +1612,6 @@
                   type="button"
                   data-cycle-student="${escapeHtml(st.id)}"
                   class="cycle-student-btn px-2.5 py-1 rounded-md border font-medium cursor-pointer ${badgeStyle}"
-                  title="Click to cycle status"
                 >
                   ${escapeHtml(st.status)}
                 </button>
@@ -1183,31 +1632,36 @@
           : 'No uploads yet.';
 
         document.getElementById('freeLecturesContainer').innerHTML = state.freeSlots
-          .map(
-            (slot) => `
-            <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-5">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          .map((slot) => {
+            const isAssigned = slot.status === 'ASSIGNED';
+            return `
+            <div class="bg-white rounded-xl border ${isAssigned ? 'border-slate-200' : 'border-blue-300'} p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                  <div class="flex items-center gap-2">
-                    <h2 class="text-sm font-semibold text-slate-900">Free Lecture Management</h2>
-                    <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      ${slot.status === 'ASSIGNED' ? `Assigned: ${escapeHtml(slot.assignedTo)}` : 'Open for Volunteers'}
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-sm font-semibold text-slate-900">Free Lecture Slot: ${escapeHtml(slot.subject)}</h2>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${
+                      isAssigned
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-blue-50 text-blue-700 border border-blue-200'
+                    }">
+                      ${isAssigned ? `Claimed by ${escapeHtml(slot.assignedTo)}` : 'OPEN FOR CLAIM'}
                     </span>
                   </div>
                   <p class="text-xs text-slate-500 mt-1">
-                    ${escapeHtml(slot.subject)} • ${escapeHtml(slot.slot)} • ${escapeHtml(slot.room)} • ${escapeHtml(slot.reason)}
+                    ${escapeHtml(slot.slot)} • ${escapeHtml(slot.room)} • ${escapeHtml(slot.reason)}
                   </p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="space-y-3">
-                  <div class="text-xs font-semibold text-slate-700">Faculty Volunteers</div>
+                <div class="space-y-2.5">
+                  <div class="text-xs font-semibold text-slate-700">Eligible Teachers</div>
                   <div class="divide-y divide-slate-100 border border-slate-200 rounded-lg px-3">
                     ${slot.volunteers
                       .map(
                         (vol) => `
-                        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+                        <div class="py-2 flex items-center justify-between gap-2 text-xs">
                           <div>
                             <div class="font-medium text-slate-900">${escapeHtml(vol.name)}</div>
                             <div class="text-[11px] text-slate-500">${escapeHtml(vol.dept)}</div>
@@ -1216,56 +1670,49 @@
                             type="button"
                             data-slot-id="${escapeHtml(slot.id)}"
                             data-vol-id="${escapeHtml(vol.id)}"
-                            class="toggle-vol-btn px-2.5 py-1 rounded-md border text-[11px] font-medium cursor-pointer ${
-                              vol.volunteered
-                                ? 'bg-blue-50 text-blue-700 border-blue-200'
-                                : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'
+                            class="claim-slot-btn px-3 py-1 rounded-md border text-[11px] font-medium cursor-pointer ${
+                              slot.assignedTo === vol.name
+                                ? 'bg-emerald-600 text-white border-emerald-600'
+                                : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300'
                             }"
                           >
-                            ${vol.volunteered ? 'Volunteered' : 'Volunteer'}
+                            ${slot.assignedTo === vol.name ? 'Claimed' : 'Claim Slot'}
                           </button>
                         </div>`
                       )
                       .join('')}
                   </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-lg border border-slate-200 p-4 flex flex-col justify-between space-y-3 text-xs">
+                  <div class="space-y-1.5">
+                    <div class="font-semibold text-slate-900">Academic Productivity &amp; Double-Booking Lock</div>
+                    <p class="text-slate-600 leading-relaxed">
+                      ${
+                        isAssigned
+                          ? `Slot assigned to <span class="font-semibold text-slate-900">${escapeHtml(slot.assignedTo)}</span> in <span class="font-medium text-slate-900">${escapeHtml(slot.room)}</span> with double-booking prevention active.`
+                          : `Eligible teachers can claim this vacant slot to utilize free lecture time productively.`
+                      }
+                    </p>
+                  </div>
 
                   <form data-slot-id="${escapeHtml(slot.id)}" class="add-volunteer-form flex gap-2">
                     <input
                       type="text"
-                      class="volunteer-name-input flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-blue-600"
-                      placeholder="Add faculty volunteer name"
+                      class="volunteer-name-input flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:border-blue-600"
+                      placeholder="Claim with faculty name..."
                     />
                     <button
                       type="submit"
-                      class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium cursor-pointer"
+                      class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium cursor-pointer"
                     >
-                      Add
+                      Claim
                     </button>
                   </form>
                 </div>
-
-                <div class="bg-slate-50 rounded-lg border border-slate-200 p-4 flex flex-col justify-between space-y-4 text-xs">
-                  <div class="space-y-2">
-                    <div class="font-semibold text-slate-900">Assignment Summary</div>
-                    <p class="text-slate-600 leading-relaxed">
-                      Confirming assigns <span class="font-semibold text-slate-900">${escapeHtml(slot.assignedTo)}</span>
-                      to take <span class="font-medium text-slate-900">${escapeHtml(slot.subject)}</span> in
-                      <span class="font-medium text-slate-900">${escapeHtml(slot.room)}</span> and logs an update for
-                      students and parents.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    data-confirm-slot="${escapeHtml(slot.id)}"
-                    class="confirm-slot-btn w-full py-2 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium transition-colors cursor-pointer"
-                  >
-                    Confirm Assignment
-                  </button>
-                </div>
               </div>
-            </div>`
-          )
+            </div>`;
+          })
           .join('');
       };
 
@@ -1274,6 +1721,105 @@
         document.getElementById('studentHeaderMeta').textContent =
           `Rahul Sharma • Roll 01 • ${c.program} ${c.semester} (${c.section})`;
         document.getElementById('studentOverallRate').textContent = `${state.attendanceRate}%`;
+
+        const pulse = state.campusPulse;
+        document.getElementById('pulseCampusScore').textContent = String(pulse.score);
+        document.getElementById('pulseCoinsCount').textContent = String(pulse.coins);
+        document.getElementById('pulseStreakDays').textContent = `${pulse.streakDays} Days`;
+
+        document.getElementById('pulseBadgesContainer').innerHTML = pulse.badges
+          .map(
+            (b) =>
+              `<span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-medium text-slate-700">${escapeHtml(b)}</span>`
+          )
+          .join('');
+
+        document.getElementById('pulseBreakdownBars').innerHTML = Object.entries(pulse.metrics)
+          .map(
+            ([label, val]) => `
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <span class="text-slate-600">${escapeHtml(label)}</span>
+                <span class="font-semibold text-slate-900">${val}%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-blue-600 rounded-full transition-all" style="width: ${val}%"></div>
+              </div>
+            </div>`
+          )
+          .join('');
+
+        // Two-way anonymity UI
+        const fir = pulse.fir2;
+        const mutualBadge = document.getElementById('mutualAnonymityBadge');
+        const chatHeaderSub = document.getElementById('anonChatHeaderSub');
+
+        if (fir.readyForCounsellor) {
+          mutualBadge.className = 'font-semibold text-amber-300 flex items-center gap-1.5';
+          mutualBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-300"></span> Face-to-Face Unlocked';
+          chatHeaderSub.innerHTML =
+            'Face-to-face mode active: You are <strong class="text-slate-800">Rahul Sharma (Roll 01)</strong> • Talking with <strong class="text-slate-800">Dr. Meera Kulkarni (Counsellor)</strong>';
+        } else {
+          mutualBadge.className = 'font-semibold text-emerald-400 flex items-center gap-1.5';
+          mutualBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Both Identities Hidden';
+          chatHeaderSub.innerHTML =
+            'You appear as <strong class="text-slate-800">Anonymous Student #S-402</strong> • Talking with <strong class="text-slate-800">Anonymous Counsellor #C-104 (Name Hidden)</strong>';
+        }
+
+        const studentLabel = fir.readyForCounsellor ? 'Rahul Sharma (You)' : 'Anonymous Student #S-402 (You)';
+        const counsellorLabel = fir.readyForCounsellor
+          ? 'Dr. Meera Kulkarni (Counsellor)'
+          : 'Anonymous Counsellor #C-104';
+
+        document.getElementById('anonChatMessages').innerHTML = fir.chat
+          .map((msg) => {
+            const isStudent = msg.from === 'student';
+            return `
+              <div class="p-2.5 rounded-lg border ${
+                isStudent ? 'bg-blue-50/70 border-blue-200 ml-4' : 'bg-white border-slate-200 mr-4'
+              } space-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold ${isStudent ? 'text-blue-900' : 'text-slate-800'}">
+                    ${escapeHtml(isStudent ? studentLabel : counsellorLabel)}
+                  </span>
+                  <span class="font-mono text-slate-400">${escapeHtml(msg.time)}</span>
+                </div>
+                <p class="text-slate-700 leading-snug">${escapeHtml(msg.text)}</p>
+              </div>`;
+          })
+          .join('');
+
+        document.querySelectorAll('.fir-mood-btn').forEach((btn) => {
+          const active = btn.dataset.mood === selectedFirMood;
+          btn.className = active
+            ? 'fir-mood-btn py-1.5 px-2 rounded-lg border font-medium cursor-pointer bg-slate-900 text-white border-slate-900'
+            : 'fir-mood-btn py-1.5 px-2 rounded-lg border font-medium cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+        });
+
+        document.getElementById('firIndicatorsList').innerHTML = fir.indicators
+          .map((ind) => {
+            const isLocked = ind.sharingStatus.startsWith('Two-Way') || ind.sharingStatus.startsWith('Private');
+            return `
+            <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-slate-900">${escapeHtml(ind.owner)}</span>
+                <span class="text-[11px] font-mono text-slate-400">${escapeHtml(ind.timestamp)}</span>
+              </div>
+              <div class="text-[11px] font-semibold text-blue-700">${escapeHtml(ind.pillar)}</div>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(ind.observation)}</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
+                <span class="px-2 py-0.5 rounded font-medium ${
+                  isLocked
+                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    : 'bg-amber-50 text-amber-800 border border-amber-200'
+                }">
+                  ${escapeHtml(ind.sharingStatus)}
+                </span>
+                <span class="text-slate-600">${escapeHtml(ind.sharedWith)}</span>
+              </div>
+            </div>`;
+          })
+          .join('');
 
         const eligBadge = document.getElementById('studentEligibilityBadge');
         const eligible = state.attendanceRate >= 75;
@@ -1453,6 +1999,7 @@
 
       const renderAll = () => {
         renderHeaderAndSnapshot();
+        renderAdminView();
         renderCrView();
         renderTeacherView();
         renderStudentView();
@@ -1478,14 +2025,26 @@
         studentNoteQuery = '';
         activeChannel = 'class';
         channelKindFilter = 'ALL';
+        selectedFirMood = 'Exam / Career Pressure';
+        document.getElementById('firMeetCounsellorCheck').checked = false;
+        document.getElementById('firTellParentsCheck').checked = false;
         document.getElementById('studentNoteSearch').value = '';
         bannerData = {
           title: 'Prototype reset',
-          detail: 'All class records, attendance logs, and messages restored to initial state.',
+          detail: 'All CampusSetu records, Campus Pulse metrics, and FIR 2.0 logs restored.',
           timestamp: nowLabel(),
         };
         renderAll();
       });
+
+      // Future Scope Modal
+      const visionModal = document.getElementById('visionModal');
+      document.getElementById('visionRoadmapBtn').addEventListener('click', () => {
+        visionModal.classList.remove('hidden');
+      });
+      const closeVisionModal = () => visionModal.classList.add('hidden');
+      document.getElementById('closeVisionModalBtn').addEventListener('click', closeVisionModal);
+      document.getElementById('doneVisionModalBtn').addEventListener('click', closeVisionModal);
 
       // Faculty Notice Modal
       const facultyModal = document.getElementById('facultyNoticeModal');
@@ -1507,6 +2066,61 @@
       document.getElementById('closeFacultyModalBtn').addEventListener('click', closeFacultyModal);
       document.getElementById('doneFacultyModalBtn').addEventListener('click', closeFacultyModal);
 
+      // Admin Add Course
+      document.getElementById('adminAddCourseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const day = document.getElementById('adminCourseDay').value.trim() || 'Saturday';
+        const subj = document.getElementById('adminCourseSubject').value.trim();
+        const fac = document.getElementById('adminCourseFaculty').value.trim() || 'Prof. Anjali Verma';
+        if (!subj) return;
+
+        state.timetable.push({
+          id: `tt-${Date.now()}`,
+          day,
+          time: '11:00 AM',
+          subject: subj,
+          faculty: fac,
+          room: state.classInfo.room,
+        });
+        document.getElementById('adminCourseSubject').value = '';
+        document.getElementById('adminCourseFaculty').value = '';
+
+        pushUpdate({
+          category: 'Timetable',
+          title: 'New course added by Administrator',
+          detail: `${subj} (${day}, 11:00 AM) assigned to ${fac}.`,
+        });
+      });
+
+      // CR Report Free Lecture Slot
+      document.getElementById('crReportFreeSlotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subj = document.getElementById('freeSlotSubjectInput').value.trim() || 'Database Management Systems';
+        const timeSlot = document.getElementById('freeSlotTimeInput').value.trim() || 'Today, 11:00 AM – 12:00 PM';
+        const reason = document.getElementById('freeSlotReasonInput').value.trim() || 'Reported vacant by CR';
+
+        state.freeSlots.unshift({
+          id: `fl-${Date.now()}`,
+          subject: subj,
+          slot: timeSlot,
+          room: `Room ${state.classInfo.room}`,
+          reason: `${reason} (CR ${state.classInfo.crName})`,
+          status: 'OPEN',
+          assignedTo: null,
+          volunteers: [
+            { id: `v-${Date.now()}-1`, name: 'Prof. Anjali Verma', dept: 'Computer Applications', volunteered: false },
+            { id: `v-${Date.now()}-2`, name: 'Prof. Neha Patel', dept: 'Computer Science', volunteered: false },
+            { id: `v-${Date.now()}-3`, name: 'Prof. Karan Mehta', dept: 'Information Tech', volunteered: false },
+          ],
+        });
+
+        pushUpdate({
+          category: 'Timetable',
+          title: 'Vacant free lecture slot reported by CR',
+          detail: `${subj} (${timeSlot}) is now open for eligible teachers to claim.`,
+        });
+      });
+
       // CR Forms & Timetable
       document.getElementById('classDetailsForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1521,19 +2135,10 @@
           slot.room = `Room ${state.classInfo.room}`;
         });
 
-        state.threads.faculty.push({
-          id: `f-${Date.now()}`,
-          sender: state.classInfo.crName,
-          role: `CR • ${state.classInfo.program}`,
-          kind: 'Announcement',
-          body: `Updated class details for ${state.classInfo.program} ${state.classInfo.semester} (${state.classInfo.section}). Current venue: Room ${state.classInfo.room}.`,
-          time: nowLabel(),
-        });
-
         pushUpdate({
           category: 'Timetable',
           title: 'Class details updated by CR',
-          detail: `${state.classInfo.program} ${state.classInfo.semester} (${state.classInfo.section}) • Room ${state.classInfo.room} • ${state.classInfo.strength} students`,
+          detail: `${state.classInfo.program} ${state.classInfo.semester} (${state.classInfo.section}) • Room ${state.classInfo.room}`,
         });
       });
 
@@ -1589,8 +2194,8 @@
       document.getElementById('saveTimetableBtn').addEventListener('click', () => {
         pushUpdate({
           category: 'Timetable',
-          title: 'Weekly timetable published',
-          detail: `${state.classInfo.program} (${state.classInfo.section}) schedule synced across student and faculty views.`,
+          title: 'Weekly timetable saved',
+          detail: `${state.classInfo.program} (${state.classInfo.section}) schedule updated.`,
         });
       });
 
@@ -1623,6 +2228,7 @@
         state.subjectAttendance['Data Structures'] = rahulPresent
           ? Math.min(100, state.subjectAttendance['Data Structures'] + 1)
           : Math.max(65, state.subjectAttendance['Data Structures'] - 2);
+        state.campusPulse.metrics['Attendance'] = state.attendanceRate;
 
         pushUpdate({
           category: 'Attendance',
@@ -1670,44 +2276,30 @@
         pushUpdate({
           category: 'Coursework',
           title: 'Lecture notes uploaded',
-          detail: `${filename} (${subj}) is now available to students and parents.`,
+          detail: `${filename} (${subj}) shared with students and parents.`,
         });
       });
 
-      // Free Lecture Delegation
+      // Teacher Free Lecture Claiming
       const freeLecturesContainer = document.getElementById('freeLecturesContainer');
       freeLecturesContainer.addEventListener('click', (e) => {
-        const volBtn = e.target.closest('.toggle-vol-btn');
-        if (volBtn) {
-          const slot = state.freeSlots.find((s) => s.id === volBtn.dataset.slotId);
-          const vol = slot && slot.volunteers.find((v) => v.id === volBtn.dataset.volId);
-          if (slot && vol) {
-            vol.volunteered = !vol.volunteered;
-            if (vol.volunteered) {
-              slot.assignedTo = vol.name;
-            }
-            renderTeacherView();
-          }
-          return;
-        }
+        const claimBtn = e.target.closest('.claim-slot-btn');
+        if (!claimBtn) return;
+        const slot = state.freeSlots.find((s) => s.id === claimBtn.dataset.slotId);
+        const vol = slot && slot.volunteers.find((v) => v.id === claimBtn.dataset.volId);
+        if (!slot || !vol) return;
 
-        const confirmBtn = e.target.closest('.confirm-slot-btn');
-        if (confirmBtn) {
-          const slot = state.freeSlots.find((s) => s.id === confirmBtn.dataset.confirmSlot);
-          if (!slot) return;
-          const teacher =
-            slot.assignedTo ||
-            (slot.volunteers.find((v) => v.volunteered) && slot.volunteers.find((v) => v.volunteered).name) ||
-            'Prof. Anjali Verma';
-          slot.status = 'ASSIGNED';
-          slot.assignedTo = teacher;
+        slot.status = 'ASSIGNED';
+        slot.assignedTo = vol.name;
+        slot.volunteers.forEach((v) => {
+          v.volunteered = v.id === vol.id;
+        });
 
-          pushUpdate({
-            category: 'Timetable',
-            title: `Free lecture assigned to ${teacher}`,
-            detail: `${slot.subject} (${slot.slot}, ${slot.room}) confirmed; students and parents notified.`,
-          });
-        }
+        pushUpdate({
+          category: 'Timetable',
+          title: `Free slot claimed by ${vol.name}`,
+          detail: `${slot.subject} (${slot.slot}, ${slot.room}) locked for productive lecture utilization.`,
+        });
       });
 
       freeLecturesContainer.addEventListener('submit', (e) => {
@@ -1725,13 +2317,171 @@
             dept: 'Computer Applications',
             volunteered: true,
           });
+          slot.status = 'ASSIGNED';
           slot.assignedTo = clean;
           input.value = '';
-          renderTeacherView();
+
+          pushUpdate({
+            category: 'Timetable',
+            title: `Free slot claimed by ${clean}`,
+            detail: `${slot.subject} (${slot.slot}, ${slot.room}) assigned.`,
+          });
         }
       });
 
-      // Student Notes & Geofence
+      // Campus Pulse Coins & Holistic Score Buttons
+      document.getElementById('earnAssignmentBtn').addEventListener('click', () => {
+        state.campusPulse.coins += 25;
+        state.campusPulse.score = Math.min(1000, state.campusPulse.score + 18);
+        state.campusPulse.streakDays += 1;
+        state.campusPulse.metrics['Assignment Punctuality'] = Math.min(
+          100,
+          state.campusPulse.metrics['Assignment Punctuality'] + 2
+        );
+        pushUpdate({
+          category: 'Campus Pulse',
+          title: '+25 Campus Coins earned (Assignment Punctuality)',
+          detail: `Holistic Campus Score: ${state.campusPulse.score}/1000 • Streak: ${state.campusPulse.streakDays} days`,
+        });
+      });
+
+      document.getElementById('earnEventBtn').addEventListener('click', () => {
+        state.campusPulse.coins += 40;
+        state.campusPulse.score = Math.min(1000, state.campusPulse.score + 25);
+        state.campusPulse.metrics['Event Participation'] = Math.min(
+          100,
+          state.campusPulse.metrics['Event Participation'] + 5
+        );
+        if (!state.campusPulse.badges.includes('Avishkar Showcase')) {
+          state.campusPulse.badges.push('Avishkar Showcase');
+        }
+        pushUpdate({
+          category: 'Campus Pulse',
+          title: '+40 Campus Coins & Badge earned',
+          detail: `Event & extracurricular participation recorded • Campus Score: ${state.campusPulse.score}/1000`,
+        });
+      });
+
+      // Two-Way Anonymous Chat & Student-Controlled Disclosure
+      document.getElementById('anonChatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('anonChatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+
+        const fir = state.campusPulse.fir2;
+        fir.chat.push({
+          id: `chat-${Date.now()}-s`,
+          from: 'student',
+          text,
+          time: nowLabel(),
+        });
+
+        fir.chat.push({
+          id: `chat-${Date.now()}-c`,
+          from: 'counsellor',
+          text: fir.readyForCounsellor
+            ? 'Thank you for sharing openly. Let’s meet face-to-face at a time comfortable for you.'
+            : 'I hear you. Remember: I still cannot see your name, roll number, or class, and you don’t know who I am either—we only reveal identities when you feel ready.',
+          time: nowLabel(),
+        });
+
+        renderStudentView();
+      });
+
+      document.getElementById('firMeetCounsellorCheck').addEventListener('change', (e) => {
+        state.campusPulse.fir2.readyForCounsellor = e.target.checked;
+        bannerData = {
+          title: e.target.checked
+            ? 'Face-to-face counselling unlocked by student'
+            : 'Two-way anonymity restored',
+          detail: e.target.checked
+            ? 'Student details and counsellor identity (Dr. Meera Kulkarni) are now visible to each other only.'
+            : 'Both student details and counsellor identity are hidden again.',
+          timestamp: nowLabel(),
+        };
+        renderAll();
+      });
+
+      document.getElementById('firTellParentsCheck').addEventListener('change', (e) => {
+        state.campusPulse.fir2.readyForParents = e.target.checked;
+        bannerData = {
+          title: e.target.checked
+            ? 'Student opted to share with parents'
+            : 'Parent sharing turned off by student',
+          detail: e.target.checked
+            ? 'Details shared with parents per student readiness (teachers remain excluded).'
+            : 'Parents cannot view any confidential check-in details.',
+          timestamp: nowLabel(),
+        };
+        renderAll();
+      });
+
+      document.querySelectorAll('.fir-mood-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedFirMood = btn.dataset.mood;
+          renderStudentView();
+        });
+      });
+
+      document.getElementById('firCheckinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const noteEl = document.getElementById('firNoteInput');
+        const readyForCounsellor = document.getElementById('firMeetCounsellorCheck').checked;
+        const readyForParents = document.getElementById('firTellParentsCheck').checked;
+        state.campusPulse.fir2.readyForCounsellor = readyForCounsellor;
+        state.campusPulse.fir2.readyForParents = readyForParents;
+
+        const noteText =
+          noteEl.value.trim() ||
+          `Confidential reflection (${selectedFirMood}).`;
+
+        let ownerLabel = 'Anonymous Student #S-402 (Real Identity Locked)';
+        let sharingStatus = 'Two-Way Anonymous — Both Identities Hidden';
+        let sharedWith = 'No details shared with counsellor, teacher, or parents';
+        let pillar = '1. Confidential Feedback • 5. Two-Way Anonymous Support';
+
+        if (readyForCounsellor && readyForParents) {
+          ownerLabel = 'Rahul Sharma (Roll 01 • Unlocked by Student)';
+          sharingStatus = 'Revealed per Student Choice: Face-to-Face Counsellor + Parents';
+          sharedWith = 'Dr. Meera Kulkarni & Parents (Teacher still excluded)';
+          pillar = '5. Counselling Support • Student Readiness Opt-In';
+        } else if (readyForCounsellor) {
+          ownerLabel = 'Rahul Sharma (Roll 01 • Unlocked for Face-to-Face)';
+          sharingStatus = 'Revealed per Student Choice: Face-to-Face Counsellor Only';
+          sharedWith = 'Dr. Meera Kulkarni (Counsellor) • Teacher & Parents NOT shared';
+          pillar = '5. Counselling Support • Face-to-Face Readiness';
+        } else if (readyForParents) {
+          ownerLabel = 'Rahul Sharma (Roll 01 • Shared with Parents Only)';
+          sharingStatus = 'Shared per Student Choice: Parents Only';
+          sharedWith = 'Parents • Teacher & Counsellor identity still hidden';
+          pillar = '1. Confidential Feedback • Ready to Tell Parents';
+        }
+
+        state.campusPulse.fir2.indicators.unshift({
+          id: `fir-${Date.now()}`,
+          owner: ownerLabel,
+          pillar,
+          observation: `[${selectedFirMood}] ${noteText} (Non-diagnostic — no automated mental health diagnosis or labeling).`,
+          sharingStatus,
+          sharedWith,
+          timestamp: nowLabel(),
+        });
+
+        noteEl.value = '';
+        bannerData = {
+          title:
+            !readyForCounsellor && !readyForParents
+              ? 'Saved in Two-Way Anonymous mode'
+              : 'Disclosure updated per student readiness',
+          detail: sharingStatus,
+          timestamp: nowLabel(),
+        };
+        renderAll();
+      });
+
+      // Student Notes & Campus Presence
       document.querySelectorAll('.student-note-filter').forEach((btn) => {
         btn.addEventListener('click', () => {
           studentNoteFilter = btn.dataset.noteFilter;
@@ -1766,10 +2516,10 @@
         state.shareLocation = !state.shareLocation;
         pushUpdate({
           category: 'Campus Safety',
-          title: state.shareLocation ? 'Location sharing enabled' : 'Location sharing paused',
+          title: state.shareLocation ? 'Campus status sharing enabled' : 'Campus status sharing paused',
           detail: state.shareLocation
-            ? 'Rahul Sharma’s campus geofence status is visible to parents.'
-            : 'Rahul Sharma paused real-time location sharing.',
+            ? 'Rahul Sharma’s campus updates are visible to parents.'
+            : 'Rahul Sharma paused campus status sharing.',
         });
       });
 
@@ -1839,7 +2589,6 @@
       document.getElementById('voteYesBtn').addEventListener('click', () => castVote('yes'));
       document.getElementById('voteNoBtn').addEventListener('click', () => castVote('no'));
 
-      // Initial render
       renderAll();
     })();
   </script>
