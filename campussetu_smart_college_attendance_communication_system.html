@@ -181,7 +181,7 @@
           <button type="button" data-view="teacher" class="nav-btn-desktop w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-100">
             <div class="min-w-0">
               <div class="text-xs font-semibold truncate">Teacher &amp; Free Slots</div>
-              <div class="nav-desc text-[11px] truncate text-slate-500">Attendance, notes &amp; slot claims</div>
+              <div class="nav-desc text-[11px] truncate text-slate-500">Attendance, coins, notes &amp; slots</div>
             </div>
             <span class="text-xs text-slate-300">&rsaquo;</span>
           </button>
@@ -338,7 +338,7 @@
           </span>
         </div>
 
-        <!-- FREE LECTURE COORDINATION — CR REPORTING (Speech [0:45 - 1:30]) -->
+        <!-- FREE LECTURE COORDINATION — CR REPORTING -->
         <div class="bg-white rounded-xl border border-blue-200 p-5 space-y-4">
           <div class="border-b border-slate-100 pb-3">
             <div class="flex flex-wrap items-center gap-2">
@@ -542,11 +542,79 @@
       <section id="view-teacher" class="view-section hidden space-y-6">
         <div>
           <h1 class="text-xl font-semibold tracking-tight text-slate-900">
-            Teacher Workspace &amp; Free Lecture Coordination
+            Teacher Workspace, Coin Awards &amp; Free Lecture Coordination
           </h1>
           <p class="text-sm text-slate-500 mt-0.5">
-            Claim CR-reported vacant slots, record lecture-wise attendance, and share academic records/notes.
+            Award Campus Coins &amp; Holistic Score points to students, claim CR-reported vacant slots, record attendance, and share notes.
           </p>
+        </div>
+
+        <!-- TEACHER-ONLY CAMPUS COINS & HOLISTIC SCORE AWARD PANEL -->
+        <div class="bg-white rounded-xl border border-amber-300 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-sm font-semibold text-slate-900">Award Campus Coins &amp; Holistic Score (Teacher Action)</h2>
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300">
+                  Teacher-Verified Only
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Students cannot award themselves coins or points—only the teacher can grant Campus Coins, score boosts, and badges.
+              </p>
+            </div>
+            <span class="text-xs font-medium text-slate-600 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+              Faculty: Prof. Anjali Verma
+            </span>
+          </div>
+
+          <form id="teacherAwardForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <label class="space-y-1">
+              <span class="font-medium text-slate-700">Student</span>
+              <select
+                id="awardStudentSelect"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+              >
+                <option value="Rahul Sharma (Roll 01)">Rahul Sharma (Roll 01)</option>
+                <option value="Pooja Kulkarni (Roll 02)">Pooja Kulkarni (Roll 02)</option>
+                <option value="Neha Patel (Roll 04)">Neha Patel (Roll 04)</option>
+                <option value="Sneha Joshi (Roll 06)">Sneha Joshi (Roll 06)</option>
+              </select>
+            </label>
+
+            <label class="space-y-1">
+              <span class="font-medium text-slate-700">Recognition Category</span>
+              <select
+                id="awardCategorySelect"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+              >
+                <option value="assignment">On-Time Assignment (+25 Coins, +18 Score)</option>
+                <option value="event">Event / Extracurricular (+40 Coins, +25 Score)</option>
+                <option value="custom">Custom Teacher Appreciation</option>
+              </select>
+            </label>
+
+            <label class="space-y-1">
+              <span class="font-medium text-slate-700">Coins to Award</span>
+              <input
+                type="number"
+                id="awardCoinsInput"
+                value="25"
+                min="5"
+                max="200"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+              />
+            </label>
+
+            <div class="flex items-end">
+              <button
+                type="submit"
+                class="w-full py-2 px-4 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold transition-colors cursor-pointer"
+              >
+                Grant Coins &amp; Score
+              </button>
+            </div>
+          </form>
         </div>
 
         <div id="freeLecturesContainer" class="space-y-4"></div>
@@ -662,7 +730,7 @@
           </a>
         </div>
 
-        <!-- FIRST INNOVATION: HOLISTIC PARTICIPATION & CAMPUS COINS -->
+        <!-- FIRST INNOVATION: HOLISTIC PARTICIPATION & CAMPUS COINS (AWARDED BY TEACHER) -->
         <div class="bg-white rounded-xl border border-blue-200 p-5 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
@@ -673,26 +741,13 @@
                 </span>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">
-                Beyond attendance—evaluates assignment punctuality, event participation, extracurriculars, and attendance into a holistic Campus Score.
+                Beyond attendance—evaluates assignment punctuality, event participation, extracurriculars, and attendance. Coins and score updates are awarded by the teacher.
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                id="earnAssignmentBtn"
-                class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium cursor-pointer"
-              >
-                + On-Time Assignment (+25 Coins)
-              </button>
-              <button
-                type="button"
-                id="earnEventBtn"
-                class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium cursor-pointer"
-              >
-                + Event / Extracurricular (+40 Coins)
-              </button>
-            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
+              Awarded by Teacher Only
+            </span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -711,7 +766,7 @@
                 <span id="pulseCoinsCount" class="text-2xl font-bold text-amber-700">320</span>
                 <span class="text-xs text-amber-700">Coins</span>
               </div>
-              <div class="text-[11px] text-amber-900 mt-1">Rewards active skill growth</div>
+              <div class="text-[11px] text-amber-900 mt-1">Granted by faculty</div>
             </div>
 
             <div class="p-3.5 rounded-lg bg-emerald-50/70 border border-emerald-100">
@@ -748,7 +803,7 @@
               </div>
             </div>
 
-            <!-- ETHICAL GUARDRAIL CALLOUT (Speech [2:20 - 2:40] + Two-Way Anonymity) -->
+            <!-- ETHICAL GUARDRAIL CALLOUT -->
             <div class="bg-slate-900 text-white rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="space-y-1">
                 <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
@@ -1161,7 +1216,7 @@
     </div>
   </div>
 
-  <!-- FUTURE SCOPE & SCALABILITY VISION MODAL (Speech [2:40 - 3:00]) -->
+  <!-- FUTURE SCOPE & SCALABILITY VISION MODAL -->
   <div id="visionModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
     <div class="bg-white rounded-xl border border-slate-200 max-w-lg w-full p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1749,7 +1804,6 @@
           )
           .join('');
 
-        // Two-way anonymity UI
         const fir = pulse.fir2;
         const mutualBadge = document.getElementById('mutualAnonymityBadge');
         const chatHeaderSub = document.getElementById('anonChatHeaderSub');
@@ -2029,6 +2083,8 @@
         document.getElementById('firMeetCounsellorCheck').checked = false;
         document.getElementById('firTellParentsCheck').checked = false;
         document.getElementById('studentNoteSearch').value = '';
+        document.getElementById('awardCategorySelect').value = 'assignment';
+        document.getElementById('awardCoinsInput').value = '25';
         bannerData = {
           title: 'Prototype reset',
           detail: 'All CampusSetu records, Campus Pulse metrics, and FIR 2.0 logs restored.',
@@ -2199,6 +2255,64 @@
         });
       });
 
+      // Teacher Awarding Coins & Holistic Score (Teacher-Only Action)
+      document.getElementById('awardCategorySelect').addEventListener('change', (e) => {
+        const coinsInput = document.getElementById('awardCoinsInput');
+        if (e.target.value === 'assignment') {
+          coinsInput.value = '25';
+        } else if (e.target.value === 'event') {
+          coinsInput.value = '40';
+        }
+      });
+
+      document.getElementById('teacherAwardForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const studentLabel = document.getElementById('awardStudentSelect').value;
+        const category = document.getElementById('awardCategorySelect').value;
+        const coins = Math.max(1, Number(document.getElementById('awardCoinsInput').value) || 25);
+
+        state.campusPulse.coins += coins;
+
+        if (category === 'assignment') {
+          state.campusPulse.score = Math.min(1000, state.campusPulse.score + 18);
+          state.campusPulse.streakDays += 1;
+          state.campusPulse.metrics['Assignment Punctuality'] = Math.min(
+            100,
+            state.campusPulse.metrics['Assignment Punctuality'] + 2
+          );
+          pushUpdate({
+            category: 'Campus Pulse',
+            title: `Teacher awarded +${coins} Campus Coins (${studentLabel})`,
+            detail: `On-Time Assignment verified by faculty • Campus Score: ${state.campusPulse.score}/1000`,
+          });
+        } else if (category === 'event') {
+          state.campusPulse.score = Math.min(1000, state.campusPulse.score + 25);
+          state.campusPulse.metrics['Event Participation'] = Math.min(
+            100,
+            state.campusPulse.metrics['Event Participation'] + 5
+          );
+          if (!state.campusPulse.badges.includes('Avishkar Showcase')) {
+            state.campusPulse.badges.push('Avishkar Showcase');
+          }
+          pushUpdate({
+            category: 'Campus Pulse',
+            title: `Teacher awarded +${coins} Campus Coins & Badge (${studentLabel})`,
+            detail: `Event / Extracurricular verified by faculty • Campus Score: ${state.campusPulse.score}/1000`,
+          });
+        } else {
+          state.campusPulse.score = Math.min(1000, state.campusPulse.score + 15);
+          state.campusPulse.metrics['Extracurricular Activities'] = Math.min(
+            100,
+            state.campusPulse.metrics['Extracurricular Activities'] + 3
+          );
+          pushUpdate({
+            category: 'Campus Pulse',
+            title: `Teacher awarded +${coins} Campus Coins (${studentLabel})`,
+            detail: `Faculty appreciation recorded • Campus Score: ${state.campusPulse.score}/1000`,
+          });
+        }
+      });
+
       // Teacher Attendance & Notes
       document.querySelectorAll('.roster-filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2327,39 +2441,6 @@
             detail: `${slot.subject} (${slot.slot}, ${slot.room}) assigned.`,
           });
         }
-      });
-
-      // Campus Pulse Coins & Holistic Score Buttons
-      document.getElementById('earnAssignmentBtn').addEventListener('click', () => {
-        state.campusPulse.coins += 25;
-        state.campusPulse.score = Math.min(1000, state.campusPulse.score + 18);
-        state.campusPulse.streakDays += 1;
-        state.campusPulse.metrics['Assignment Punctuality'] = Math.min(
-          100,
-          state.campusPulse.metrics['Assignment Punctuality'] + 2
-        );
-        pushUpdate({
-          category: 'Campus Pulse',
-          title: '+25 Campus Coins earned (Assignment Punctuality)',
-          detail: `Holistic Campus Score: ${state.campusPulse.score}/1000 • Streak: ${state.campusPulse.streakDays} days`,
-        });
-      });
-
-      document.getElementById('earnEventBtn').addEventListener('click', () => {
-        state.campusPulse.coins += 40;
-        state.campusPulse.score = Math.min(1000, state.campusPulse.score + 25);
-        state.campusPulse.metrics['Event Participation'] = Math.min(
-          100,
-          state.campusPulse.metrics['Event Participation'] + 5
-        );
-        if (!state.campusPulse.badges.includes('Avishkar Showcase')) {
-          state.campusPulse.badges.push('Avishkar Showcase');
-        }
-        pushUpdate({
-          category: 'Campus Pulse',
-          title: '+40 Campus Coins & Badge earned',
-          detail: `Event & extracurricular participation recorded • Campus Score: ${state.campusPulse.score}/1000`,
-        });
       });
 
       // Two-Way Anonymous Chat & Student-Controlled Disclosure
